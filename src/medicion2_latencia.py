@@ -1,5 +1,5 @@
 # ==============================================================================
-# medicion_latencia.py - Comparación de Latencia y Costo entre 2 Modelos en Groq
+# medicion2_latencia.py - Comparación de Latencia y Costo entre 2 Modelos en Groq
 # Módulo 1 / Unidad 1.4 - Bloque 9 (Página 2)
 # Alumno: Carlos | Bootcamp IA Generativa - Accenture/SkillNest
 # ==============================================================================

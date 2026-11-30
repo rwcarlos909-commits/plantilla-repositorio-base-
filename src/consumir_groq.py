@@ -81,7 +81,8 @@ def parsear_respuesta_json(texto: str, claves_esperadas: list = None) -> dict:
     try:
         datos = json.loads(texto_limpio)
     except json.JSONDecodeError as error:
-        raise ValueError("La respuesta del modelo no es un JSON válido.") from error
+        raise ValueError(
+            "La respuesta del modelo no es un JSON válido.") from error
 
     # 3. Validar claves requeridas
     if claves_esperadas:
