@@ -64,18 +64,18 @@ plantilla-repositorio-base/
 
 
 
-  ## 4\. Checklist de Criterios No Compensables (Gate 2)
+  ## 4. Checklist de Criterios No Compensables (Gate 2)
 
 | Criterio No Compensable                          | Estado         | Implementación en Código                                     |
 | ------------------------------------------------ | -------------- | ------------------------------------------------------------ |
-| **1\. Pipeline RAG de punta a punta**            | ✅ **APROBADO** | `src/observabilidad.py` (`procesar_consulta_con_traza`)      |
-| **2\. Citas explícitas de fuente en respuestas** | ✅ **APROBADO** | `src/observabilidad.py` (`armar_mensajes_seguros` con XML)   |
-| **3\. Gobernanza PII en logs (`trace_id`)**      | ✅ **APROBADO** | `src/observabilidad.py` (`JsonFormatter` \+ `contextvars`)   |
-| **4\. Punto de supervisión humana ejecutable**   | ✅ **APROBADO** | `src/versionado_y_riesgos.py` (`evaluar_accion_alto_riesgo`) |
+| **1. Pipeline RAG de punta a punta**            | ✅ **APROBADO** | `src/observabilidad.py` (`procesar_consulta_con_traza`)      |
+| **2. Citas explícitas de fuente en respuestas** | ✅ **APROBADO** | `src/observabilidad.py` (`armar_mensajes_seguros` con XML)   |
+| **3. Gobernanza PII en logs (`trace_id`)**      | ✅ **APROBADO** | `src/observabilidad.py` (`JsonFormatter` \+ `contextvars`)   |
+| **4. Punto de supervisión humana ejecutable**   | ✅ **APROBADO** | `src/versionado_y_riesgos.py` (`evaluar_accion_alto_riesgo`) |
 
 ---
 
-## 🧪 5\. Guía de Ejecución y Validación Automatizada
+## 🧪 5. Guía de Ejecución y Validación Automatizada
 
 ### **Verificación de Pruebas Automatizadas con Pytest**
 

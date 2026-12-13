@@ -1,0 +1,25 @@
+# Excluir control de versiones de Git
+
+.git 
+.gitignore 
+
+# Excluir entornos virtuales locales
+
+venv/ 
+.venv/ 
+.venv-viejo/ 
+
+# Excluir archivos compilados y cachés de Python
+
+__pycache__/ 
+*.pyc 
+*.pyo 
+*.pyd 
+
+# Excluir archivos de secreto local 
+
+.env 
+
+# Excluir carpetas de pruebas y documentación no requeridas en runtime
+tests/ 
+docs/
