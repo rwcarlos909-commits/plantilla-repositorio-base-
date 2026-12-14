@@ -1,8 +1,70 @@
 import os
-
 docs_dir = "docs"
 os.makedirs(docs_dir, exist_ok=True)
 
+# 1. Ficha de Diseño Funcional con tus RF y RNF completos
+ficha_md = """# Ficha de Diseño Funcional
+
+## 1. Problema de Negocio y Diagnóstico Territorial
+
+### 1.1. Contexto Operativo y Cuello de Botella Local
+El equipo de la Oficina Municipal de la Juventud y de la Oficina Municipal de Información
+Laboral (OMIL) de Casablanca atiende mensualmente cerca de 320 consultas presenciales y
+telefónicas de jóvenes sobre orientación vocacional, capacitaciones y subsidios al empleo.
+Actualmente, el personal orientador destina en promedio 15 minutos por usuario realizando
+búsquedas manuales fragmentadas entre archivos PDF no centralizados, portales web gubernamentales
+y carpetas físicas. Esta dispersión genera demoras sustanciales y el riesgo constante de entregar
+información desactualizada sobre plazos y requisitos.
+
+### 1.2. Diagnóstico Sistémico y Brecha Productivo-Formativa
+Existe una desconexión estructural y un desfase temporal entre la oferta formativa/educativa disponible
+y las calificaciones reales demandadas por la industria local, en un contexto caracterizado por:
+- Revolución tecnológica e industrial en los requerimientos del mercado.
+- Inestabilidad laboral y recambio generacional que exigen reconversión continua.
+- Desarticulación entre actores (sociales, estatales y empresariales).
+
+### 1.3. Propuesta de Solución y Meta de Servicio (SLA)
+Un copiloto de inteligencia artificial que permita a orientadores y usuarios en puntos comunitarios consultar
+la oferta educativa, laboral y de subsidios, entregando respuestas precisas y verificables en menos de 4 segundos
+con su documento de respaldo oficial.
+
+### 1.4. Escalabilidad y Replicabilidad Comunal
+# El servicio posee una arquitectura modular y replicable. Aunque se despliega inicialmente en Casablanca, está
+diseñado para transferirse a cualquier otra comuna del país adaptando sus propias fuentes y caracterizaciones territoriales.
+
+---
+
+## 2. Requerimientos y Alcance (MVP)
+
+### 2.1. Requerimientos Funcionales (RF)
+
+- **RF-01 (API REST e Intermediación):** Consulta en lenguaje natural a la API REST que retorna un objeto JSON estructurado.
+- **RF-02 (Citas Explícitas y Enlaces):** Cita explícita de fuentes oficiales (MINEDUC, SENCE, OMIL) con su ruta de acceso/enlace directo.
+- **RF-03 (Filtrado y Priorización Local/Rural):** Filtrado por vulnerabilidad (RSH), edad y localidad (Casablanca Centro, Quintay, Lagunillas),
+ priorizando recursos comunales locales para usuarios rurales de baja conectividad.
+- **RF-04 (Mecanismo de Retroalimentación):** Registro de valoración de utilidad (útil / no útil).
+- **RF-05 (Interfaz Web e Historial):** Interfaz web gráfica independiente que mantiene el historial completo de sesión.
+- **RF-06 (Extracción de Vacantes en Vivo):** Conexión en tiempo real para scraping de ofertas laborales activas.
+
+### 2.2. Requerimientos No Funcionales (RNF)
+
+- **RNF-01 (Latencia):** Tiempo de respuesta < 4 segundos en el 90% de las consultas.
+- **RNF-02 (Gobernanza PII):** Logs sin texto completo de preguntas ni PII (RUT, Nombres), registrando solo caracteres, localidad y código HTTP.
+- **RNF-03 (Concurrencia):** Soporte de al menos 1.000 consultas concurrentes.
+- **RNF-04 (Contenerización):** Despliegue en Docker y soporte de escalabilidad en Kubernetes.
+- **RNF-05 (Autenticación):** Integración con OAuth 2.0.
+- **RNF-06 (Observabilidad):** Monitoreo y alertas de degradación en tiempo real.
+- **RNF-07 (Respaldos):** Backup automático en la nube.
+- **RNF-08 (Analítica):** Generación de reportes y métricas de uso comunal.
+- **RNF-09 (Versionado):** Control de versiones en Git.
+- **RNF-10 (Incidencias):** Seguimiento automatizado de fallas y solicitudes.
+- **RNF-11 (Pruebas QA):** Suite de pruebas unitarias e integración automatizadas.
+- **RNF-12 (CI/CD):** Pipeline de entrega continua.
+- **RNF-13 (Documentación):** Manuales técnicos en línea.
+- **RNF-14 (Comunicación):** Canales integrados de coordinación.
+- **RNF-15 (Despliegue Rápido):** Levantamiento total con Docker Compose en < 5 minutos.
+- **RNF-16 (Control de Calidad):** Aseguramiento de satisfacción del usuario final.
+"""
 rev_alcance = """# Registro de Revisión del Alcance
 
 **Proyecto:** MiniApp Edutech Casablanca
@@ -10,7 +72,6 @@ rev_alcance = """# Registro de Revisión del Alcance
 **Revisor:** Autorrevisión / Par del Programa
 
 ---
-
 ## Hallazgos y Decisiones
 
 1. **Hallazgo 1 (Criterio 4 - Especificación de Errores):**
@@ -21,17 +82,13 @@ rev_alcance = """# Registro de Revisión del Alcance
 - *Observación:* La estimación por hitos debía contemplar margen para pruebas multicontenedor.
 - *Decisión:* Aceptado. Se ajustó el presupuesto temporal garantizando el cumplimiento por hitos.
 """
-
 reg_pruebas = """# Registro de Pruebas de la API REST
 
 **Servicio Probado:** Backend API (http://127.0.0.1:8000) e Interfaz Web (http://127.0.0.1:8080)
 **Fecha:** 2026-12-13
 **Estado General:** 8 de 8 Casos Cumplidos (100% PASA)
-
 ---
-
 ## Matriz de Evidencia de Pruebas
-
 | ID | Tipo | Descripción | Endpoint / Petición | Código Esperado | Código Obtenido | Estado |
 |---|---|---|---|---|---|---|
 | V-01 | Válido | Consulta especialidades del liceo | POST /consultas | 200 OK | 200 OK | PASA |
@@ -41,7 +98,7 @@ reg_pruebas = """# Registro de Pruebas de la API REST
 | I-01 | Inválido | Campo pregunta ausente | POST /consultas | 422 | 422 | PASA |
 | I-02 | Inválido | Pregunta vacía | POST /consultas | 422 | 422 | PASA |
 | I-03 | Inválido | Método HTTP no permitido | GET /consultas | 405 | 405 | PASA |
-| I-04 | Inválido | Ruta inexistente | GET /inexistente | 404 | 404 | PASA |
+| I-04 | Inválido | Ruta inexistente | GET /inexistente | 404 | 404 |
 """
 
 ver_cruzada = """# Acta de Verificación Cruzada del Despliegue
@@ -54,7 +111,7 @@ ver_cruzada = """# Acta de Verificación Cruzada del Despliegue
 
 ## Criterios de Evaluación
 
-- **VC-1 (Clonación y Construcción Limpia):** * *PASA** - La imagen se construye en cualquier entorno mediante Dockerfile sin dependencias absolutas.
+- **VC-1 (Clonación y Construcción Limpia):** **PASA** - La imagen se construye en cualquier entorno mediante Dockerfile sin dependencias absolutas.
 - **VC-2 (Configuración de Entorno):** **PASA** - `.env.example` lista GEMINI_API_KEY, GROQ_API_KEY y ENTORNO sin exponer credenciales.
 - **VC-3 (Orquestación Unificada):** **PASA** - La pila completa levanta mediante `docker compose up -d --build`.
 - **VC-4 (Salud y Conectividad):** **PASA** - Servicios `api` (puerto 8000) e `interfaz` (puerto 8080) en estado saludable.
@@ -62,65 +119,24 @@ ver_cruzada = """# Acta de Verificación Cruzada del Despliegue
 - **VC-6 (Apagado Limpio y Seguridad):** **PASA** - `docker compose down` detiene contenedores limpiamente. Archivo `.env` excluido en `.gitignore`.
 """
 
-readme_master = """#  DOCUMENTACIÓN OFICIAL Y MANUAL DEL REPOSITORIO 
+# 2. README.md dedicado exclusivamente al GATE 3 (Con las 6 secciones exactas requeridas por el validador)
+README_GATE3 = """#  MANUAL DE DESPLIEGUE Y OPERACIÓN - GATE 3 / MÓDULO 3 
 ## Proyecto: `miniappedtech_rural` / `MiniApp Edutech Casablanca` 
- **Alumno:** José Carlos Rojas Walter
- **Programa:** Especialización en IA Generativa - Accenture / SkillNest 
- **Módulo:** Módulo 2 (Gate 2: RAG, Observabilidad y Seguridad) y Módulo 3 (Bloques 33 a 38: FastAPI, QA y Docker Compose) 
- 
- --- 
- 
- ##  1. Descripción General del Proyecto 
- `miniappedtech_rural` / **MiniApp Edutech Casablanca** es un copiloto de inteligencia artificial diseñado para la 
- asistencia territorial y orientación educativa comunal en Casablanca, Chile. Su objetivo es democratizar el acceso 
- a oportunidades de formación (especialidades Liceo Manuel de Salas, cursos SENCE), financiamiento de emprendimientos (FOSIS) y 
- ofertas de empleo local acotadas a comunas rurales. 
- 
- El proyecto integra: 
- 
- 1. **RAG &amp; Seguridad Defensiva (Gate 2)**: Observabilidad con `trace_id`, gobernanza PII, 3 capas anti-inyección de prompts, 
- versionado de prompts SHA-256 y supervisión humana (*Human-in-the-Loop*). 
- 2. **Arquitectura de Servicios & Despliegue (Bloques 33 al 38)**: Backend API REST expuesto con FastAPI, interfaz web de usuario 
- en tiempo real, matriz de pruebas de QA automatizada y orquestación multicontenedor con Docker Compose. 
- 
- --- 
- 
-##  2. Arquitectura y Estructura del Repositorio 
+**Alumno:** José Carlos Rojas 
+**Programa:** Especialización en IA Generativa - Accenture / SkillNest 
+*(Nota: Para revisar la arquitectura RAG, observabilidad con trace_id y seguridad defensiva 
+del Gate 2, consultar el archivo [`README_GATE2.md`](./README_GATE2.md)).* 
 
-```text 
-plantilla-repositorio-base/ 
+--- 
 
-├── README.md # Documentación Maestra Oficial del Repositorio (Gate 2 + Bloques 33-38) 
-├── README_GATE2.md # Documentación del hito Módulo 2 - Gate 2 
-├── compose.yaml # Orquestación multicontenedor Docker Compose (api + interfaz) 
-├── Dockerfile # Receta de construcción de imagen de la API Backend 
-├── .env.example # Plantilla de variables de entorno (sin secretos) 
-├── .gitignore # Exclusión de credenciales (.env), entornos (venv/) y temporales 
-├── casos.py # Matriz de casos de prueba unitarios e integración QA 
-├── generar_docs.py # Script generador de la documentación de entrega 
-├── decision.py # Script de cálculo de costo/complejidad (RAG vs Fine-Tuning) 
-├── decision_personalizacion.md # Estudio comparativo RAG vs Fine-Tuning (Bloque 30) 
-├── logs_ejecucion.json # Archivo append-only de logs JSON estructurados con trace_id 
-├── interfaz/ # Microservicio de Interfaz Web de Usuario (Puerto 8080) 
-│ 
-├── Dockerfile # Receta de contenedor para la interfaz visual 
-│ 
-└── main.py # Aplicación FastAPI con proxy HTTP hacia la API interna 
-├── src/ # Código fuente principal de la aplicación RAG 
-│
-├── main.py # Integración con Groq API y procesamiento de consultas 
-│ 
-├── observabilidad.py # Observabilidad, trace_id, JSON logs y 3 capas anti-inyección 
-│ 
-└── versionado_y_riesgos.py # Versionado SHA-256, difflib, supervisión humana y matriz de riesgos 
-├── tests/ # Suite de pruebas automatizadas 
-│ 
-└── test_gate2.py # Pruebas pytest de Criterios No Compensables (Gate 2) 
-└── docs/ # Documentación formal de diseño, QA y despliegue 
-├── ficha_diseno_funcional.md # Ficha técnica de 5 secciones (Bloque 34) 
-├── diagrama_arquitectura.png # Diagrama visual de componentes y flujo de datos 
-├── revision_alcance.md # Registro de hallazgos y decisiones de revisión cruzada (Bloque 34) 
-├── registro_pruebas.md # Matriz de evidencia de pruebas de la API (Bloque 36) 
-# Acta de verificación cruzada del despliegue Docker (Bloque 38)
-└── verificacion_cruzada.md
+## Requisitos 
+- Docker y Docker Compose instalados (`docker compose version`). 
+- Puertos `8000` (Backend API) y `8080` (Interfaz Web) disponibles. 
+- Clave de API configurada (`GROQ_API_KEY` o `GEMINI_API_KEY`). 
+
+## Configuración 
+1. Copia la plantilla de variables de entorno: 
+```powershell
+cp .env.example .env
+```
 """

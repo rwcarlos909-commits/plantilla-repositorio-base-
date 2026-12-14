@@ -1,7 +1,6 @@
 name: miniapp-edutech-casablanca 
 
 services: 
-  # Servicio 1: Backend de API REST (FastAPI) 
   api: 
     build: . 
     image: miniapp-edutech/api:0.1 
@@ -9,18 +8,24 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-} 
       GROQ_API_KEY: ${GROQ_API_KEY:-} 
       ENTORNO: ${ENTORNO:-desarrollo} 
-    ports:  
-      - "8000:8000"
-
-  # Servicio 2: Frontend de Interfaz de Usuario 
+    ports: 
+      - "8000:8000" 
+    healthcheck: 
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud')"] 
+      interval: 10s 
+      timeout: 5s 
+      retries: 3 
+      start_period: 5s 
+      
   interfaz: 
     build: ./interfaz 
     image: miniapp-edutech/interfaz:0.1 
     environment: 
       API_URL: http://api:8000 
-    ports:  
+    ports: 
       - "8080:8000" 
     depends_on: 
       api: 
         condition: service_healthy
+
         

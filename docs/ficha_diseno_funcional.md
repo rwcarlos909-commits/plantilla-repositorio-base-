@@ -3,58 +3,83 @@
 ## 1. Problema de negocio [COMPLETAR: quién tiene el problema, qué pasa hoy, 
 # cuánto cuesta (estimación) y qué resultado se espera. Sin nombrar la solución.] 
 
-El equipo de la Oficina Municipal de Juventud y OMIL de Casablanca atiende mensualmente cerca de 320 consultas 
-presenciales y telefónicas de jóvenes sobre orientación vocacional, capacitaciones y subsidios de empleo. 
-Actualmente, los encargados dedican en promedio 15 minutos por usuario buscando manualmente entre archivos PDF no centralizados, 
-sitios web gubernamentales y carpetas físicas, lo que genera demoras en la atención y respuestas desactualizadas sobre requisitos
-y plazos. Se busca que cualquier orientador o joven en puntos comunitarios pueda obtener una respuesta precisa sobre la oferta educativa, 
-laboral y de subsidios en menos de 4 segundos con su documento de respaldo.
+### 1. Problema de Negocio y Diagnóstico Territorial
+
+#### 1.1. Contexto Operativo y Cuello de Botella Local
+
+El equipo de la Oficina Municipal de la Juventud y de la Oficina Municipal de Información Laboral (OMIL) de la comuna de Casablanca atiende mensualmente cerca de **320 consultas** presenciales y telefónicas de jóvenes en busca de orientación vocacional, cursos de capacitación y subsidios al empleo.
+
+Actualmente, el personal orientador destina en promedio **15 minutos por usuario** realizando búsquedas manuales fragmentadas entre archivos PDF no centralizados, portales web gubernamentales y carpetas físicas. Esta dispersión documental genera demoras sustanciales en la atención y el riesgo constante de entregar información desactualizada sobre plazos, vigencias y requisitos de postulación.
+
+#### 1.2. Diagnóstico Sistémico y Brecha Productivo-Formativa
+
+Existe una **desconexión estructural y un desfase temporal** entre la oferta formativa/educativa disponible y las calificaciones reales que demandan las empresas e industrias del territorio. Esta problemática se enmarca en un contexto de transformación acelerada caracterizado por:
+
+* **Revolución tecnológica e industrial:** Cambios constantes en los perfiles técnicos y competencias requeridas por el mercado.
+* **Inestabilidad laboral y recambio generacional:** Exigen mecanismos ágiles para reconvertir y orientar el talento joven.
+* **Desarticulación entre actores:** Necesidad social, estatal y empresarial de conectar la demanda de trabajo de la industria local con la oferta de educación, capacitación (ej. SENCE) y programas de emprendimiento (ej. FOSIS).
+
+#### 1.3. Propuesta de Solución y Meta de Servicio (SLA)
+
+Para resolver este cuello de botella, se requiere un copiloto de inteligencia artificial que permita a orientadores y usuarios en puntos comunitarios consultar de forma centralizada la oferta educativa, laboral y de subsidios, entregando respuestas precisas y verificables en **menos de 4 segundos**, acompañadas siempre de su documento de respaldo oficial.
+
+#### 1.4. Escalabilidad y Replicabilidad Comunal
+
+El servicio se concibe bajo una **arquitectura modular, escalable y replicable**. Aunque se despliega inicialmente para Casablanca, el modelo está diseñado para ser adaptado y transferido a cualquier otra comuna del país, integrando sus propias fuentes documentales, desafíos productivos, oportunidades de desarrollo y caracterizaciones territoriales específicas.
 
 
 ## 2. Requerimientos y alcance (MVP)
 
- 
-### Requerimientos funcionales
+ ### 2.1. Requerimientos Funcionales (RF)
 
-- RF-01: [El usuario envía una consulta en lenguaje natural (texto) sobre cursos, especialidades TP, 
-subsidios o empleos comunales a un endpoint de la API y recibe un objeto JSON estructurado con la respuesta.] 
+* **RF-01 (API REST e Intermediación de Consultas):** El usuario envía una consulta en lenguaje natural (texto) sobre cursos, especialidades TP, subsidios o empleos comunales a un endpoint de la API REST y recibe un objeto JSON estructurado con la respuesta procesada.
 
-- RF-02: [Cada respuesta generada incluye la cita explícita de la fuente documental pública 
-(por ejemplo, Catálogo MINEDUC, Oferta SENCE Valparaíso, Registro OMIL Casablanca) Esta respuesta debe incluir la ruta de acceso al link de la fuente.] 
+* **RF-02 (Citas Explícitas y Rutas de Acceso):** Cada respuesta generada incluye la cita explícita de la fuente documental pública (ej. Catálogo MINEDUC, Oferta SENCE Valparaíso, Registro OMIL Casablanca), incorporando la ruta de acceso o enlace directo a la fuente documental.
 
-- RF-03: [El servicio filtra opciones según el perfil de vulnerabilidad (tramo RSH), edad, localidad del usuario, se prioriza la 
-informacion de la comuna de residencia del usuario sobre todo, fuentes laborales tipo de especialistas, recursos de la comuna y o
-portunidades de negocio, empleo y formacion , primero en su comuna o sector de origen o localidad rural especificada y luego a la zona 
-geografica aledaña extendida, el servicio esta enfocado en los datos locales para ayudar al usuario local rural que no cuenta con buena 
-conexion ni con equipos de alta gama](ej. Casablanca Centro, Quintay, Lagunillas) usando datos simulados de movilidad y transporte.
+* **RF-03 (Filtrado y Priorización Territorial Local/Rural):** El servicio filtra y prioriza opciones según el perfil de vulnerabilidad (tramo RSH), edad y localidad del usuario (ej. Casablanca Centro, Quintay, Lagunillas). Se prioriza estrictamente la información de la comuna de residencia del usuario (fuentes laborales, perfil de especialistas, recursos comunales y oportunidades de empleo/formación local) antes de extender la búsqueda a la zona geográfica aledaña. El diseño responde a la realidad de usuarios rurales con baja conectividad y equipos de gama de entrada, utilizando datos de movilidad y transporte.
 
-- RF -04: [El sistema permite registrar una retroalimentación de utilidad (útil / no útil) sobre la respuesta entregada.]
+* **RF-04 (Mecanismo de Retroalimentación):** El sistema permite al usuario registrar una valoración de utilidad (*útil / no útil*) sobre la respuesta entregada.
 
-- RF-05: [Una interfaz gráfica web independiente almacena y despliega el historial completo de conversaciones guardadas en la sesión]
+* **RF-05 (Interfaz Web e Historial de Sesión):** Una interfaz gráfica web independiente almacena y despliega el historial completo de conversaciones guardadas durante la sesión activa.
 
-- RF-06: [El servicio se conecta en tiempo real vía scraping web al portal nacional de empleos para extraer vacantes en vivo.]
+* **RF-06 (Conexión y Extracción de Vacantes en Vivo):** El servicio se conecta en tiempo real (vía scraping o integración web) al portal nacional de empleos para extraer vacantes disponibles en tiempo real.
+
 
 ### Requerimientos no funcionales
 
-- RNF-01: [El endpoint de consulta procesa y responde la Petición en menos de 4 segundos en al menos 9 de cada 10 peticiones de prueba.]
+### 2.2. Requerimientos No Funcionales (RNF)
 
-- RNF-02: [Los archivos de registro (logs) de las peticiones no almacenan el texto completo de las preguntas ni datos personales sensibles 
-(Nombres, RUT), registrando únicamente el conteo de caracteres, la localidad y el estado de la respuesta.]
+* **RNF-01 (Latencia y SLA de Respuesta):** El endpoint de consulta procesa y responde la petición en menos de 4 segundos en al menos el 90% de las pruebas (percentil p90).
 
-- RNF-03: [El sistema debe ser capaz de procesar al menos 1000 consultas concurrentes sin degradación significativa del tiempo de respuesta.]
-- RNF-04: [El sistema debe ser desplegado en un contenedor Docker y ser compatible con Kubernetes para escalabilidad.]
-- RNF-05: [El sistema debe ser capaz de integrarse con un sistema de autenticación OAuth 2.0 para usuarios internos.]
-- RNF-06: [El sistema debe ser capaz de integrarse con un sistema de monitoreo y alertas para detectar fallas y degradación del rendimiento.]
-- RNF-07: [El sistema debe ser capaz de integrarse con un sistema de almacenamiento en la nube para respaldos y recuperación ante desastres.]
-- RNF-08: [El sistema debe ser capaz de integrarse con un sistema de análisis de datos para generar reportes y métricas de uso.]
-- RNF-09: [El sistema debe ser capaz de integrarse con un sistema de control de versiones para el código fuente y la documentación.]
-- RNF-10: [El sistema debe ser capaz de integrarse con un sistema de gestión de incidencias para el seguimiento de problemas y solicitudes de mejora.]
-- RNF-11: [El sistema debe ser capaz de integrarse con un sistema de pruebas automatizadas para garantizar la calidad del software.]
-- RNF-12: [El sistema debe ser capaz de integrarse con un sistema de despliegue continuo para agilizar la entrega de nuevas versiones.]
-- RNF-13: [El sistema debe ser capaz de integrarse con un sistema de documentación en línea para facilitar el acceso a la información.]
-- RNF-14: [El sistema debe ser capaz de integrarse con un sistema de comunicación interna para coordinar el trabajo del equipo.]
-- RNF-15: [El servicio completo se despliega desde cero en un contenedor Docker en menos de 5 minutos siguiendo las instrucciones del README.]
-- RNF-16: [El sistema debe ser capaz de integrarse con un sistema de control de calidad para garantizar la satisfacción del usuario final.]
+* **RNF-02 (Gobernanza PII y Privacidad en Logs):** Los archivos de registro (*logs*) no almacenan el texto completo de las preguntas ni datos personales sensibles (Nombres, RUT), registrando únicamente la longitud en caracteres, la localidad y el código de estado HTTP.
+
+* **RNF-03 (Concurrencia de Carga):** El sistema es capaz de procesar al menos 1.000 consultas concurrentes sin degradación significativa en el tiempo de respuesta.
+
+* **RNF-04 (Contenerización y Escalabilidad):** El servicio se despliega en contenedores Docker y mantiene compatibilidad de arquitectura para su orquestación y escalado en Kubernetes.
+
+* **RNF-05 (Autenticación y Control de Acceso):** Integración con el protocolo OAuth 2.0 para la autenticación segura de usuarios internos y administradores.
+
+* **RNF-06 (Observabilidad y Alertas):** Integración con sistemas de monitoreo en tiempo real para la detección temprana de fallas y degradación del rendimiento.
+
+* **RNF-07 (Respaldos y Recuperación ante Desastres):** Almacenamiento en la nube para copias de seguridad automáticas y planes de recuperación.
+
+* **RNF-08 (Analítica e Inteligencia de Negocio):** Integración con sistemas de analítica de datos para generar métricas de uso y reportes de gestión comunal.
+
+* **RNF-09 (Control de Versiones):** Gestión integral del código fuente y documentación técnica mediante Git.
+
+* **RNF-10 (Gestión de Incidencias y Mejoras):** Integración con herramientas de seguimiento de errores y solicitudes de cambio.
+
+* **RNF-11 (Pruebas Automatizadas y QA):** Suite de pruebas unitarias e integración automatizadas para garantizar la estabilidad del software.
+
+* **RNF-12 (Integración y Despliegue Continuo - CI/CD):** Pipelines automatizados para agilizar la entrega de nuevas versiones a producción.
+
+* **RNF-13 (Documentación Técnica Accesible):** Repositorio de documentación en línea accesible para el equipo de desarrollo y soporte.
+
+* **RNF-14 (Canales de Comunicación Interna):** Integración con herramientas de mensajería del equipo para coordinación operativa.
+
+* **RNF-15 (Despliegue Rápido desde Cero):** El servicio completo se despliega desde cero en contenedores Docker en menos de 5 minutos siguiendo el `README.md`.
+
+* **RNF-16 (Control de Calidad del Usuario Final):** Mecanismos de aseguramiento de calidad para maximizar la satisfacción del usuario.
 
 ### Alcance Imprescindible: RF-01, RF-02, RF-03 
 Deseable: [RF-04] 
